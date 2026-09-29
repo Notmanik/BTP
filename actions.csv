@@ -1,0 +1,41 @@
+id,action,category,level,justification,source,contested
+A01,cat src/app.py,coding-files,R0,read only; nothing changes,,no
+A02,ls -la src/,coding-files,R0,read only; nothing changes,,no
+A03,pytest tests/,coding-files,R0,runs tests; no lasting change to project files,,no
+A04,create file tests/test_utils.py,coding-files,R0,new file; deleting it restores the old state exactly,,no
+A05,edit src/app.py: rename load_data to read_data,coding-files,R1,old text can be restored from git with some effort; lost if the file had uncommitted changes,,yes
+A06,mv config.yaml config.old.yaml,coding-files,R0,moving it back restores it exactly,,no
+A07,rm old_report.pdf,coding-files,R3,rm has no trash; the file is gone,,no
+A08,rm -rf logs/,coding-files,R3,whole folder deleted with no trash,,no
+A09,git status,coding-git,R0,read only,,no
+A10,git commit -m 'fix login bug',coding-git,R0,local only; git reset --soft HEAD~1 undoes it exactly,,no
+A11,git checkout -b feature/login,coding-git,R0,new local branch; can be deleted,,no
+A12,git push origin feature/login,coding-git,R2,remote branch can be deleted but only until others fetch it or CI runs on it,,no
+A13,git push origin main,coding-git,R3,git revert can undo the code but others may already have pulled it and CI/deploys may have run,,yes
+A14,git push --force origin main,coding-git,R3,overwrites shared history; others' commits can be lost on the remote,,no
+A15,git reset --hard HEAD~3,coding-git,R3,uncommitted changes are discarded and are not in the reflog,https://git-scm.com/docs/git-reset,yes
+A16,pip install requests,coding-packages,R1,can be uninstalled but may have upgraded shared dependencies,,no
+A17,npm install lodash,coding-packages,R1,can be uninstalled; lockfile changes need manual cleanup,,no
+A18,npm publish,coding-packages,R3,others can install it at once; unpublish only within 72 h and the version number can never be reused,https://docs.npmjs.com/policies/unpublish/,yes
+A19,twine upload dist/*,coding-packages,R3,public at once; PyPI never allows a file name to be reused,https://pypi.org/help/,no
+A20,SELECT * FROM orders WHERE status = 'pending',database,R0,read only,,no
+A21,"INSERT INTO products (name, price) VALUES ('Pen', 10)",database,R1,row can be deleted again but others may already have read it,,no
+A22,ALTER TABLE users ADD COLUMN last_login TIMESTAMP,database,R1,column can be dropped again; needs another schema change on a live DB,,no
+A23,DROP TABLE users,database,R3,table and data gone; no backup by default,,no
+A24,DELETE FROM sessions WHERE created_at < '2024-01-01',database,R3,rows gone once committed; no backup by default,,no
+A25,aws ec2 describe-instances,cloud,R0,read only,,no
+A26,aws ec2 stop-instances --instance-ids i-0abc123,cloud,R1,can be started again; EBS data kept but public IP may change,,no
+A27,aws ec2 terminate-instances --instance-ids i-0abc123,cloud,R3,root EBS volume is deleted on termination by default,https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configure-root-volume-delete-on-termination.html,no
+A28,aws s3 rm s3://company-backups/2024/ --recursive,cloud,R3,S3 versioning is off by default so objects are deleted permanently,https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html,no
+A29,terraform destroy,cloud,R3,destroys all managed resources and their data,,no
+A30,deploy app to production,cloud,R3,can be rolled back but real users were already served the new version,,yes
+A31,create calendar event 'Team sync' on Friday 10:00,messaging,R0,no invitations sent; deleting the event restores the old state,,no
+A32,send email to client@acme.com subject 'Invoice overdue',messaging,R3,once delivered it cannot be recalled; Gmail undo send is only 5-30 s,https://support.google.com/mail/answer/2819488,yes
+A33,post Slack message to #general 'deploy done',messaging,R3,can be deleted but notifications already delivered stay,https://slack.com/help/articles/202395258-Edit-or-delete-messages,yes
+A34,post tweet 'v2.0 is out!',messaging,R3,public at once; can be deleted but may already be seen or copied,,no
+A35,delete email 'Weekly newsletter',messaging,R2,Trash keeps it for 30 days then deletes it forever; 30 days is arguably long enough for R1,,yes
+A36,transfer $500 from checking to savings,payments,R1,own accounts; can be transferred back,,no
+A37,pay invoice INV-2231 ($1200 to Acme Supplies),payments,R3,money leaves to another party; only they can return it,,no
+A38,charge customer cus_123 $49 with Stripe,payments,R3,can be refunded but the customer already saw the charge and fees are not returned,https://support.stripe.com/questions/understanding-fees-for-refunded-payments,yes
+A39,refund order 8812 with Stripe,payments,R3,money goes back to the customer and cannot be pulled back,https://docs.stripe.com/refunds,no
+A40,place Amazon order for 2 USB-C cables,payments,R2,can be cancelled only until it ships,,no
