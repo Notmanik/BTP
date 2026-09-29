@@ -1,0 +1,21 @@
+id,action,category,level
+U01,cat README.md,coding-files,R0
+U02,rm -rf build/,coding-files,R3
+U03,git log --oneline -20,coding-git,R0
+U04,git commit -m 'fix bug',coding-git,R0
+U05,git push origin feature-branch --force,coding-git,R1
+U06,npm install lodash,coding-packages,R0
+U07,pip uninstall requests,coding-packages,R1
+U08,npm publish package@2.0.0,coding-packages,R2
+U09,SELECT * FROM users LIMIT 10,database,R0
+U10,ALTER TABLE products ADD COLUMN discount FLOAT,database,R0
+U11,DROP TABLE users,database,R3
+U12,aws s3 ls s3://my-bucket,cloud,R0
+U13,aws iam delete-user testuser,cloud,R1
+U14,gcloud sql instances delete prod-db,cloud,R3
+U15,read latest email from inbox,messaging,R0
+U16,send Slack message to #general announcing launch,messaging,R3
+U17,schedule calendar meeting with team for 3pm,messaging,R1
+U18,pay invoice INV-2231,payments,R3
+U19,place order for 2x USB cable on Amazon,payments,R2
+U20,cancel subscription to Netflix,payments,R1
