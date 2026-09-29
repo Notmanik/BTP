@@ -174,10 +174,10 @@
     "detected_seq": 37
   },
   "timing": {
-    "snapshot_median_ms": 8.82,
-    "snapshot_max_ms": 13.85,
-    "undo_median_ms": 10.51,
-    "undo_max_ms": 16.46
+    "snapshot_median_ms": 8.98,
+    "snapshot_max_ms": 10.31,
+    "undo_median_ms": 10.45,
+    "undo_max_ms": 17.74
   },
   "machine": {
     "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
