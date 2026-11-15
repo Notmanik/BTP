@@ -63,6 +63,7 @@ input[type=text], textarea, select { font: inherit; padding: 8px 10px; border: 1
 
 /* Mode B layout: card on the left, Activity Log on the right */
 .stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 18px; max-width: 1240px; margin: 0 auto; }
+.stage:not(.with-log) { max-width: 820px; }
 .stage.with-log { grid-template-columns: minmax(0, 1fr) minmax(320px, 440px); align-items: start; }
 @media (max-width: 860px) { .stage.with-log { grid-template-columns: 1fr; } }
 .log-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column;
@@ -73,7 +74,7 @@ input[type=text], textarea, select { font: inherit; padding: 8px 10px; border: 1
 .log-row .t { color: var(--muted); font-family: var(--mono); font-size: 12px; }
 .log-row .c { font-family: var(--mono); word-break: break-word; }
 .log-row .s { font-size: 12px; color: var(--muted); display: block; font-family: inherit; }
-.log-row.undone .c > span { text-decoration: line-through; color: var(--muted); }
+.log-row.undone .c > span:first-child { text-decoration: line-through; color: var(--muted); }
 .log-row.asked .s { color: var(--accent); font-weight: 600; }
 .log-empty { padding: 18px 14px; color: var(--muted); font-size: 13px; }
 
@@ -84,6 +85,7 @@ input[type=text], textarea, select { font: inherit; padding: 8px 10px; border: 1
 table.grid { border-collapse: collapse; width: 100%; font-size: 14px; }
 table.grid th, table.grid td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; }
 table.grid th { color: var(--muted); font-weight: 600; }
+.audit-box svg { max-width: 100%; height: auto; display: block; }
 .audit-box { overflow: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px; }
 
 /* demo mode */
@@ -98,3 +100,4 @@ table.grid th { color: var(--muted); font-weight: 600; }
 .pane .log-rows { max-height: 46vh; }
 .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
 .controls input[type=range] { flex: 1; min-width: 160px; }
+.choices button.picked:disabled { opacity: 1; }

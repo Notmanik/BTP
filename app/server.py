@@ -10,7 +10,7 @@ from app.db import Store
 
 STATIC = ROOT / "app" / "static"
 STUDY_PARTS = ["export", "label_api", "study_api", "audit"]          # API modules used in study mode (each has a mount() function)
-DEMO_PARTS = []           # API modules used in demo mode
+DEMO_PARTS = ["demo_api"]           # API modules used in demo mode
 PAGES = ["index", "label", "study", "audit"]         # each name is served at /name from app/static/name.html
 
 
