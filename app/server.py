@@ -9,9 +9,9 @@ from app.config import ROOT
 from app.db import Store
 
 STATIC = ROOT / "app" / "static"
-STUDY_PARTS = []          # API modules used in study mode (each has a mount() function)
+STUDY_PARTS = ["export", "label_api"]          # API modules used in study mode (each has a mount() function)
 DEMO_PARTS = []           # API modules used in demo mode
-PAGES = ["index"]         # each name is served at /name from app/static/name.html
+PAGES = ["index", "label"]         # each name is served at /name from app/static/name.html
 
 
 def create_app(cfg):
