@@ -1,0 +1,43 @@
+"""The web server. Pages are plain HTML files in app/static; data goes through /api/... routes."""
+import importlib
+
+from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
+from app.config import ROOT
+from app.db import Store
+
+STATIC = ROOT / "app" / "static"
+STUDY_PARTS = []          # API modules used in study mode (each has a mount() function)
+DEMO_PARTS = []           # API modules used in demo mode
+PAGES = ["index"]         # each name is served at /name from app/static/name.html
+
+
+def create_app(cfg):
+    app = FastAPI(title="Ask Less, Undo More", docs_url=None, redoc_url=None)
+    demo = cfg.get("mode") == "demo"
+    # Demo mode never opens the study database, so it cannot write to it.
+    store = None if demo else Store(cfg["database"])
+
+    for name in (DEMO_PARTS if demo else STUDY_PARTS):
+        importlib.import_module(f"app.{name}").mount(app, cfg, store)
+
+    @app.get("/api/info")
+    def info():
+        return {"mode": cfg.get("mode", "study"), "synthetic": bool(store and store.is_synthetic()),
+                "condition": cfg.get("condition"), "cover_task": cfg.get("cover_task")}
+
+    @app.get("/")
+    def home():
+        return FileResponse(STATIC / ("demo.html" if demo else "index.html"))
+
+    def add_page(name):
+        @app.get(f"/{name}")
+        def page():
+            return FileResponse(STATIC / f"{name}.html")
+
+    for name in PAGES:
+        add_page(name)
+    app.mount("/static", StaticFiles(directory=STATIC), name="static")
+    return app
