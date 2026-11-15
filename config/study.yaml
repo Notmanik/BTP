@@ -24,13 +24,14 @@ tiers:                            # which actions Mode B runs without asking
 
 low_latency_threshold_ms: 1500    # audit viewer highlights decisions faster than this
 mouse_sample_hz: 20               # 0 switches mouse recording off
+show_progress: false              # show "Action 12 of 50" to the participant (off: knowing the end is near changes behaviour)
 
 # --- files -----------------------------------------------------------------
 corpus_file: "data/actions.json"
 stream_file: "data/stream.json"   # which actions go in the practice round and the main stream, in order
 database: "data/study.db"
 consent_file: "config/consent.md"
-instructions_file: "config/instructions.md"
+instructions_files: {A: "config/instructions_A.md", B: "config/instructions_B.md"}   # one per condition
 debrief_file: "config/debrief.md"
 
 server:
