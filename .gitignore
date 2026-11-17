@@ -11,3 +11,4 @@ data/exports/
 .claude/
 outputs/
 analysis/out_synthetic/
+data/live/

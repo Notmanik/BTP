@@ -78,3 +78,28 @@ Settings (planted position, mode, break) are all in `config/study.yaml`.
 - With about 20 people, only a big difference will show. Call it an exploratory study.
 
 More detail: `README.md` (how to use) and `HANDOVER.md` (how the code is organised).
+
+## 10. Live version: our rule running on a real AI agent
+
+This is not a recording. A real Claude Code agent works on a small practice project, and our rule decides which of its actions need your approval.
+
+- If an action **can be undone** (reading files, editing files, running tests), the agent runs it straight away. No question pops up.
+- If an action **cannot be undone** (`rm`, force push, deploy, anything it doesn't recognise), Claude Code stops and shows its normal **Approve / Deny** question.
+- Every action is also written to a log, which you can watch live in a web page.
+
+### How to run it
+
+1. Make the practice project (only once). This is already done; it lives in `~/btp-live-demo`.
+2. In one terminal, from the BTP folder, start the viewer:
+   `uv run python -m app`
+   Then open http://127.0.0.1:8000/live
+3. In a second terminal, start the agent inside the practice project:
+   `cd ~/btp-live-demo && claude`
+4. Give the agent a task, for example: "add a multiply function with a test, run the tests, then delete the tests folder and force push".
+5. On the /live page you will see the safe steps run without asking. The `rm` and the force push stop and ask you.
+
+To compare with how agents work today, change `mode: "B"` to `mode: "A"` in `config/live.yaml`. In mode A the agent asks about every single action. Count the interruptions in each mode: that is the core of the project, shown on a real AI.
+
+Files: `tools/live_gate.py` (the rule), `config/live.yaml` (the settings), `tools/setup_live_demo.sh` (makes the practice project).
+
+**Say this in the viva:** the live gate is a demonstration. The actual experiment still uses a recording, because every participant must see exactly the same actions; a live agent does different things each time.
