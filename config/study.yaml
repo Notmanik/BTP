@@ -4,7 +4,7 @@
 # ---------------------------------------------------------------------------
 mode: study                       # study | demo  (demo uses config/demo.yaml)
 
-condition: "B"                    # A = ask-first (control) | B = reversibility-first (treatment)
+condition: "alternate"                    # A = ask-first (control) | B = reversibility-first (treatment)
                                   # | alternate = give each new participant the condition with fewer sessions so far
 stream_length: 50                 # number of actions in the main stream (planted ones included)
 practice_length: 3                # practice actions before the main stream (not analysed)
